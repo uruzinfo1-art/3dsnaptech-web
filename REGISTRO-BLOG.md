@@ -15,9 +15,12 @@
 | Diseño 3D para principiantes: cómo pensar en 3D | 2026-10-07 | fundamentos | blog-diseno-3d-principiantes | blog-diseno-3d-principiantes.html |
 | Tolerancias y precisión en impresión 3D: obtén piezas que encajen | 2026-11-18 | calidad | blog-tolerancias-precision | blog-tolerancias-precision.html |
 | Escaneo 3D de objetos: digitaliza el mundo real | 2026-11-18 | escaneo-objetos | blog-escaneo-objetos | blog-escaneo-objetos.html |
+| Resinas especiales: flexible, rugosa y transparente | 2026-11-25 | materiales | blog-resinas-especiales | blog-resinas-especiales.html |
+| Velocidad vs Calidad en impresión 3D: encuentra tu equilibrio | 2026-11-25 | calidad | blog-velocidad-vs-calidad | blog-velocidad-vs-calidad.html |
 
 ## Temas Cubiertos
 - ✅ Materiales (PLA, PETG, ABS)
+- ✅ Materiales especiales (resinas flexible, rugosa, transparente)
 - ✅ Sostenibilidad y reciclaje
 - ✅ Servicios de escaneo 3D (introducción)
 - ✅ Post-procesado y acabado superficial
@@ -28,14 +31,15 @@
 - ✅ Fundamentos de diseño 3D para principiantes
 - ✅ Tolerancias y precisión en impresión 3D
 - ✅ Escaneo 3D de objetos (fotogrametría, luz estructurada, LIDAR)
+- ✅ Velocidad vs Calidad (trade-offs de impresión, configuración óptima)
 
 ## Temas Pendientes / En Desarrollo
-- Impresión rápida vs calidad (trade-offs de velocidad)
 - Diseño para impresión 3D (mejores prácticas de DFM)
 - Historia de la impresión 3D
 - Modelado paramétrico avanzado en CAD
-- Resinas especiales (flexible, rugosa, transparente)
 
 ## Fotos Pendientes
 - tolerancias-precision.jpg (piezas con diferentes tolerancias/ajustes)
 - escaneo-objetos.jpg (escáner 3D o demostración de escaneo)
+- resinas-especiales.jpg (piezas en resinas flexible, transparente, rugosa)
+- velocidad-calidad.jpg (piezas con diferentes velocidades de impresión)

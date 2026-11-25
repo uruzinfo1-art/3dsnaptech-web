@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>Velocidad vs Calidad en impresión 3D: encuentra tu equilibrio — 3DSnapTech</title>
+<meta name="description" content="Qué pasa cuando aceleras la impresión 3D. Configuración, trade-offs, y cómo elegir la velocidad correcta según tu proyecto.">
+<style>
+  :root{ --lima:#E1E91E; --negro:#05101C; --dorado:#FEAE12; --cafe:#AD6601; --crema:#FEE4AA; --paper:#F7F4EC; }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Poppins', system-ui, sans-serif; background:var(--negro); color:#fff; -webkit-font-smoothing:antialiased;}
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+  .mono{font-family:'DejaVu Sans Mono', monospace;}
+  header{position:sticky; top:0; z-index:50; background:rgba(5,16,28,.9); backdrop-filter:blur(6px); border-bottom:1px solid rgba(255,255,255,.08);}
+  header .bar{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1120px; margin:0 auto;}
+  header .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:22px; text-decoration:none;}
+  header .brand img{width:52px;}
+  header .brand span.d{color:var(--lima);}
+  .btn{display:inline-flex; align-items:center; gap:8px; background:var(--lima); color:var(--negro); font-weight:800; padding:11px 20px; border-radius:8px; font-size:14px; text-decoration:none;}
+  .article{padding:50px 0 80px;}
+  .back{font-size:13px; color:var(--lima); text-decoration:none; font-weight:600;}
+  .tag{font-family:'DejaVu Sans Mono', monospace; font-size:11px; letter-spacing:1.5px; color:var(--dorado); margin-left:10px;}
+  h1{font-size:32px; font-weight:800; margin-top:12px; line-height:1.25;}
+  .meta{margin-top:10px; font-size:13px; color:var(--crema); opacity:.7;}
+  .cover-img{margin-top:26px; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.1);}
+  .content{margin-top:30px; font-size:15.5px; line-height:1.75; color:#e8e8e8;}
+  .content p{margin-bottom:18px;}
+  .content h2{font-size:20px; font-weight:700; margin:34px 0 12px; color:var(--lima);}
+  .content ul{margin:0 0 18px 20px;}
+  .content li{margin-bottom:10px;}
+  .table-box{margin:24px 0; overflow-x:auto; border-radius:8px; border:1px solid rgba(255,255,255,.08);}
+  .table-box table{width:100%; border-collapse:collapse; font-size:14px;}
+  .table-box th{background:rgba(225,233,30,.1); padding:12px; text-align:left; font-weight:700; color:var(--lima);}
+  .table-box td{padding:12px; border-top:1px solid rgba(255,255,255,.04);}
+  .speed-box{margin:24px 0; background:rgba(254,174,18,.08); border-left:4px solid var(--dorado); padding:18px 20px; border-radius:6px;}
+  .speed-box strong{color:var(--dorado);}
+  .cta-box{margin-top:44px; background:rgba(225,233,30,.06); border:1px solid rgba(225,233,30,.25); border-radius:14px; padding:26px;}
+  .cta-box p{margin-bottom:14px; font-size:14.5px;}
+  footer{background:var(--negro); border-top:1px solid rgba(255,255,255,.08); padding:30px 0; text-align:center; font-size:12px; opacity:.5;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="index.html" class="brand"><img src="logo-transparent.png" alt="3DSnapTech"><span><span class="d">3d</span>Snaptech</span></a>
+    <a class="btn" href="https://wa.me/573207283295" target="_blank">WhatsApp</a>
+  </div>
+</header>
+
+<section class="article">
+  <div class="wrap">
+    <a class="back" href="blog.html">← Volver al blog</a><span class="tag">CALIDAD</span>
+    <h1>Velocidad vs Calidad en impresión 3D: encuentra tu equilibrio</h1>
+    <div class="meta">3DSnapTech · Impresión 3D</div>
+
+    <div class="cover-img"><img src="velocidad-calidad.jpg" alt="Piezas impresas con diferentes velocidades mostrando diferencias de calidad y tiempo"></div>
+
+    <div class="content">
+      <p>Aceleraste la impresora. Pensaste: "mientras más rápido, antes termina". Pero cuando sacas la pieza, notas las líneas visibles, capas mal adheridas, o incluso spaghetti en la mitad del print. <em>La velocidad no es gratis.</em> Aquí te explicamos qué pasa, cómo elegir la velocidad correcta y en qué casos vale la pena acelerar sin pagar con calidad.</p>
+
+      <h2>¿Qué cambia cuando aceleras?</h2>
+      <p>Cuando aumentas la velocidad de impresión en el slicer (Cura, PrusaSlicer, etc.), varias cosas suceden casi simultáneamente:</p>
+      <ul>
+        <li><strong>Menos tiempo para que el extrusor coloque filamento.</strong> Si vas muy rápido, el filamento no se adhiere bien a la capa anterior — las líneas quedan sueltas.</li>
+        <li><strong>El hot-end tiene menos tiempo para calentar uniformemente.</strong> Si la boquilla no está lo suficientemente caliente, el filamento sale viscoso y pega mal.</li>
+        <li><strong>La cama se mueve bruscamente.</strong> Aceleraciones fuertes pueden causar vibraciones, que se ven como "ghosting" (líneas borrosas o repetidas) en la pieza.</li>
+        <li><strong>Cambios de dirección más abruptos.</strong> Cuando el extrusor cambia de dirección rápidamente, el momentum causa sobreextrucción momentánea.</li>
+      </ul>
+
+      <h2>El balance: qué se sacrifica y qué se gana</h2>
+      <div class="table-box">
+        <table>
+          <tr>
+            <th>Velocidad</th>
+            <th>Tiempo</th>
+            <th>Calidad Visual</th>
+            <th>Precisión</th>
+            <th>Mejor para</th>
+          </tr>
+          <tr>
+            <td><strong>Lenta (40-50 mm/s)</strong></td>
+            <td>+30%</td>
+            <td>Excelente</td>
+            <td>Excelente</td>
+            <td>Prototipado de alta precisión, piezas mecánicas, tolerancias estrictas</td>
+          </tr>
+          <tr>
+            <td><strong>Estándar (60-80 mm/s)</strong></td>
+            <td>Base</td>
+            <td>Muy buena</td>
+            <td>Buena</td>
+            <td>Balance óptimo para la mayoría de proyectos</td>
+          </tr>
+          <tr>
+            <td><strong>Rápida (100-120 mm/s)</strong></td>
+            <td>-20%</td>
+            <td>Aceptable</td>
+            <td>Aceptable</td>
+            <td>Figuras simples, prototipos rápidos, piezas de bajo estrés</td>
+          </tr>
+          <tr>
+            <td><strong>Muy rápida (140+ mm/s)</strong></td>
+            <td>-40%</td>
+            <td>Pobre</td>
+            <td>Pobre</td>
+            <td>Requiere máquina de alta calidad y configuración experta</td>
+          </tr>
+        </table>
+      </div>
+
+      <h2>¿Cuándo acelerar sin culpa?</h2>
+      <p>No todo proyecto necesita la máxima calidad. Estos son casos donde puedes acelerar:</p>
+      <div class="speed-box">
+        <strong>✓ Prototipado iterativo.</strong> Si vas a iterar muchas veces antes de llegar al diseño final, imprime rápido. Cada ciclo cuenta.
+      </div>
+      <div class="speed-box">
+        <strong>✓ Figuras grandes que no necesitan detalle fino.</strong> Un jarrón o una maceta impresa a 100 mm/s se ve bien. Los detalles pequeños que sí necesitarían calidad no existen.
+      </div>
+      <div class="speed-box">
+        <strong>✓ Piezas que se pintarán después.</strong> Si vas a pintar, lijar o texturizar la pieza, los defectos menores del print desaparecen en post-procesado.
+      </div>
+      <div class="speed-box">
+        <strong>✓ Producción en volumen donde el tiempo es crítico.</strong> Si necesitas 100 piezas y el deadline es en una semana, la velocidad gana.
+      </div>
+
+      <h2>¿Cuándo debes ir lento?</h2>
+      <div class="speed-box">
+        <strong>✗ Piezas mecánicas o de ingeniería.</strong> Tolerancias, precisión, resistencia — todo se degrada con velocidad.
+      </div>
+      <div class="speed-box">
+        <strong>✗ Modelos con mucho detalle fino.</strong> Logos, texturas, geometría compleja — necesitan capas bien adheridas.
+      </div>
+      <div class="speed-box">
+        <strong>✗ Joyería o objetos que se venderán/regalarán.</strong> La pieza final habla por ti. No la arruines por ahorrar 2 horas.
+      </div>
+      <div class="speed-box">
+        <strong>✗ Piezas de paredes delgadas.</strong> A mayor velocidad, mayor riesgo de que se deformen o se rompan al retirarse.
+      </div>
+
+      <h2>Consejos para acelerar sin destruir calidad</h2>
+      <ul>
+        <li><strong>No aceleres todo de una vez.</strong> Incrementa velocidad de impresión (travel speed es independiente — puede ser más rápida). Algunos slicers permiten acelerar solo la velocidad de viaje sin tocar la de extrucción.</li>
+        <li><strong>Ajusta temperatura si aceleras.</strong> Si vas a 100 mm/s en lugar de 60, sube la temperatura del hot-end unos 5°C. El filamento necesita estar más fluido para mantener buena adhesión a mayor velocidad.</li>
+        <li><strong>Reduce aceleración y jerk.</strong> Estos parámetros (en el firmware de la impresora) controlan qué tan agresivamente cambia la velocidad. Valores más bajos = menos vibraciones. Consulta el manual de tu máquina.</li>
+        <li><strong>Usa capas más gruesas en detalles no críticos.</strong> Si aceleras, puedes usar 0.3mm en lugar de 0.2mm en áreas planas, pero mantén 0.2mm o 0.1mm donde haya detalle.</li>
+        <li><strong>Verifica la boquilla.</strong> Una boquilla parcialmente obstruida causa problemas aún más graves a velocidades altas. Límpialas regularmente.</li>
+      </ul>
+
+      <h2>El caso real: ¿cuánto tiempo realmente ahorras?</h2>
+      <p>Supongamos que imprimes una figura de 10cm × 10cm × 15cm (peso aproximado 100g):</p>
+      <ul>
+        <li>A 60 mm/s (estándar): 8 horas 30 minutos</li>
+        <li>A 80 mm/s: 6 horas 20 minutos (ahorras 2 horas 10 minutos)</li>
+        <li>A 100 mm/s: 5 horas 10 minutos (ahorras 3 horas 20 minutos, pero con riesgo de calidad)</li>
+      </ul>
+      <p>¿Vale la pena arriesgar la calidad de una pieza por 2-3 horas? Depende del proyecto. Para algo que necesitas mañana, tal vez. Para algo que debe verse bien, probablemente no.</p>
+
+      <h2>Conclusión: la velocidad óptima</h2>
+      <p>La mayoría de impresoras estándar funcionan mejor entre 60-80 mm/s. Es el sweet spot donde tienes buena calidad, tiempo razonable, y mínimo riesgo de fallo. Acelera cuando tengas un buen motivo (prototipado rápido, volumen, tolerancia al defecto). Desacelera cuando la pieza lo requiera (precisión, detalle, calidad visual). Y recuerda: una pieza que toma 2 horas más pero sale perfecta es mejor que una que toma 1 hora pero necesita tirarla a la basura.</p>
+    </div>
+
+    <div class="cta-box">
+      <p><strong>¿Tu impresión sale con mala calidad aunque ajustes la velocidad?</strong> En 3DSnapTech revisamos tu configuración completa y optimizamos cada parámetro.</p>
+      <a class="btn" href="https://wa.me/573207283295?text=Hola%2C%20tengo%20problemas%20de%20calidad%20en%20mis%20impresiones" target="_blank">Escríbenos por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 3DSNAPTECH · COLOMBIA</footer>
+
+</body>
+</html>
